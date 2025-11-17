@@ -1,6 +1,15 @@
+import { useAuth } from "./AuthContext";
+
 /** Users can enter their name to receive a token from the API. */
 export default function Entrance() {
   // TODO: call signup when form is submitted
+  const { authorize } = useAuth();
+
+  const enterCave = (formData) => {
+    const userName = formData.get("name");
+    console.log("userName", userName);
+    authorize(userName);
+  };
 
   return (
     <>
@@ -15,7 +24,7 @@ export default function Entrance() {
         fixed on you. The one on the left opens its mouth, and with a deep,
         rumbling voice, it asks, "Who approaches? Speak your name."
       </p>
-      <form>
+      <form action={enterCave}>
         <label>
           Name
           <input name="name" />
